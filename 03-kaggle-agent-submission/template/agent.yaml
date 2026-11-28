@@ -1,14 +1,11 @@
-name: prism_gemma_coder_v3
-model: __MODEL_ALIAS__
-instruction: !include prompts/system.md
-tools:
-  - run_command
-  - read_file
-  - edit_file
-  - write_file
-  - get_status
-  - submit_patch
-  - get_code_neighbors
-  - search_similar_code
-  - get_code_subgraph
-generate_content_config: !include configs/coder_sampling.yaml
+agent_class: SequentialAgent
+name: prism_gemma_v4_pipeline
+description: >-
+  Two-stage software engineering pipeline: (1) primary_solver localizes the
+  root cause via multi-hop code-graph traversal, reproduces the issue in /tmp,
+  and applies a surgical patch; (2) verifier_and_submitter audits git diff in
+  a fresh uncompacted context, tests adversarial edge cases, refines if needed,
+  and calls submit_patch().
+sub_agents:
+  - config_path: sub_agents/primary_solver.yaml
+  - config_path: sub_agents/verifier_and_submitter.yaml

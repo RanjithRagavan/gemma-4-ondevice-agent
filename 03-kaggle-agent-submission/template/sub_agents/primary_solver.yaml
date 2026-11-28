@@ -1,0 +1,18 @@
+agent_class: LlmAgent
+name: primary_solver
+description: >-
+  Stage 1 autonomous SWE solver: multi-hop code-graph localization, /tmp
+  reproduction, surgical source edits, and targeted pytest verification.
+model: __MODEL_ALIAS__
+instruction: !include prompts/primary_solver.md
+output_key: draft_report
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - get_code_neighbors
+  - search_similar_code
+  - get_code_subgraph
+generate_content_config: !include configs/solver_sampling.yaml

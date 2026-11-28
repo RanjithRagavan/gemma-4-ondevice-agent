@@ -58,7 +58,7 @@ ALLOWED_GEN_FIELDS = {
     "seed",
     "thinking_config",
 }
-ALLOWED_ADK_STATE_VARS = {"problem_description", "hints", "hints?"}
+ALLOWED_ADK_STATE_VARS = {"problem_description", "hints", "hints?", "draft_report", "draft_report?"}
 MAX_TOTAL_BYTES = 3_221_225_472  # 3 GiB
 
 
