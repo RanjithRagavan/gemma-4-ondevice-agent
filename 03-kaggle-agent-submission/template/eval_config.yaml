@@ -1,6 +1,7 @@
-# Per-task budget tuned for 2-stage SequentialAgent across ~120 test tasks within 12 hours.
+# PRISM-Gemma v4 per-task budget: prevents runaway 10-min loops from starving later tasks
+# under the 12-hour global cap while giving 30 tool calls (budget warning at call 20).
 evaluation:
   timeout_seconds: 90
-  max_tool_calls: 35
+  max_tool_calls: 30
   max_time_minutes: 7
-  max_turns: 70
+  max_turns: 60
