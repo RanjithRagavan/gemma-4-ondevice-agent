@@ -1,8 +1,7 @@
-# PRISM-Gemma v4: greedy decoding (temperature=0.0) for maximum edit_file & tool-call precision,
-# balanced thinking_budget=2560 with include_thoughts=true (proven vLLM Gemma 4 compatibility).
+# PRISM-Gemma v5: proven fast thinking_budget=2048 + include_thoughts=true + greedy temperature=0.0
 temperature: 0.0
 top_p: 0.95
 max_output_tokens: 16384
 thinking_config:
-  thinking_budget: 2560
+  thinking_budget: 2048
   include_thoughts: true

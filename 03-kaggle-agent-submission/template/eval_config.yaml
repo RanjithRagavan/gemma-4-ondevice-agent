@@ -1,7 +1,8 @@
-# PRISM-Gemma v4 per-task budget: prevents runaway 10-min loops from starving later tasks
-# under the 12-hour global cap while giving 30 tool calls (budget warning at call 20).
+# PRISM-Gemma v5 budget: scaled up following monotonic score gains
+# (4m/25c -> 0.08, 7m/35c -> 0.12, 10m/40c -> 0.15) to give hard multi-file
+# tasks full room to localize, reproduce, iterate, and verify cleanly.
 evaluation:
-  timeout_seconds: 90
-  max_tool_calls: 30
-  max_time_minutes: 7
-  max_turns: 60
+  timeout_seconds: 150
+  max_tool_calls: 60
+  max_time_minutes: 15
+  max_turns: 120

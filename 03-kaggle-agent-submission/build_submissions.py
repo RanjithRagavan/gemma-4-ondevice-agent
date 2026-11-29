@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Builds and strictly validates ready-to-upload Kaggle submission.zip archives for
-Google - The Gemma 4 Developer Agent Competition (PRISM-Gemma v4):
+Google - The Gemma 4 Developer Agent Competition (PRISM-Gemma v5 — Direct Single-Agent):
 
 1. dist/submission_31b.zip -> gemma-4-31b-it-qat-w4a16-ct (Main Leaderboard — $37K 1st Place)
 2. dist/submission_e4b.zip -> gemma-4-e4b-it-qat-w4a16-ct (Small Model Bonus Prize — $10K + Main)
@@ -25,19 +25,19 @@ DIST_DIR = BASE_DIR / "dist"
 BUILDS: Dict[str, Dict] = {
     "submission_31b.zip": {
         "model": "gemma-4-31b-it-qat-w4a16-ct",
-        "coder_thinking_budget": 2560,
-        "timeout_seconds": 90,
-        "max_time_minutes": 7,
-        "max_tool_calls": 30,
-        "max_turns": 60,
+        "coder_thinking_budget": 2048,
+        "timeout_seconds": 150,
+        "max_time_minutes": 15,
+        "max_tool_calls": 60,
+        "max_turns": 120,
     },
     "submission_e4b.zip": {
         "model": "gemma-4-e4b-it-qat-w4a16-ct",
         "coder_thinking_budget": 1536,
-        "timeout_seconds": 90,
-        "max_time_minutes": 6,
-        "max_tool_calls": 28,
-        "max_turns": 55,
+        "timeout_seconds": 120,
+        "max_time_minutes": 10,
+        "max_tool_calls": 45,
+        "max_turns": 90,
     },
 }
 
@@ -62,7 +62,7 @@ def build_variant(zip_name: str, cfg: Dict) -> Path:
         coder_cfg = stage / "configs" / "coder_sampling.yaml"
         coder_cfg.write_text(
             coder_cfg.read_text(encoding="utf-8").replace(
-                "thinking_budget: 2560", f"thinking_budget: {cfg['coder_thinking_budget']}"
+                "thinking_budget: 2048", f"thinking_budget: {cfg['coder_thinking_budget']}"
             ),
             encoding="utf-8",
         )
