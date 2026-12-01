@@ -1,8 +1,6 @@
-# PRISM-Gemma v5 budget: scaled up following monotonic score gains
-# (4m/25c -> 0.08, 7m/35c -> 0.12, 10m/40c -> 0.15) to give hard multi-file
-# tasks full room to localize, reproduce, iterate, and verify cleanly.
+# PRISM-Gemma v6: proven safe envelope (9min/38calls vs 15min which hit 12h cap; v3 10min succeeded at 0.15).
 evaluation:
-  timeout_seconds: 150
-  max_tool_calls: 60
-  max_time_minutes: 15
-  max_turns: 120
+  timeout_seconds: 90
+  max_tool_calls: 38
+  max_time_minutes: 9
+  max_turns: 75

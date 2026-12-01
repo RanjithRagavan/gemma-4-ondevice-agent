@@ -1,4 +1,4 @@
-# PRISM-Gemma v5: proven fast thinking_budget=2048 + include_thoughts=true + greedy temperature=0.0
+# PRISM-Gemma v6: greedy decoding (temp=0.0) + fast proven thinking_budget=2048.
 temperature: 0.0
 top_p: 0.95
 max_output_tokens: 16384
