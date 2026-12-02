@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Builds and strictly validates ready-to-upload Kaggle submission.zip archives for
-Google - The Gemma 4 Developer Agent Competition (PRISM-Gemma v6):
+Google - The Gemma 4 Developer Agent Competition (PRISM-Gemma v7):
 
 1. dist/submission_31b.zip -> gemma-4-31b-it-qat-w4a16-ct (Main Leaderboard — $37K 1st Place)
 2. dist/submission_e4b.zip -> gemma-4-e4b-it-qat-w4a16-ct (Small Model Bonus Prize — $10K + Main)
@@ -26,18 +26,18 @@ BUILDS: Dict[str, Dict] = {
     "submission_31b.zip": {
         "model": "gemma-4-31b-it-qat-w4a16-ct",
         "coder_thinking_budget": 2048,
-        "timeout_seconds": 90,
-        "max_time_minutes": 9,
-        "max_tool_calls": 38,
-        "max_turns": 75,
+        "timeout_seconds": 60,
+        "max_time_minutes": 6,
+        "max_tool_calls": 28,
+        "max_turns": 55,
     },
     "submission_e4b.zip": {
         "model": "gemma-4-e4b-it-qat-w4a16-ct",
-        "coder_thinking_budget": 1536,
-        "timeout_seconds": 90,
-        "max_time_minutes": 7,
-        "max_tool_calls": 32,
-        "max_turns": 65,
+        "coder_thinking_budget": 2048,
+        "timeout_seconds": 60,
+        "max_time_minutes": 6,
+        "max_tool_calls": 28,
+        "max_turns": 55,
     },
 }
 

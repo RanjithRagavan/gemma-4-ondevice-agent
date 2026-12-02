@@ -1,6 +1,6 @@
-# PRISM-Gemma v6: proven safe envelope (9min/38calls vs 15min which hit 12h cap; v3 10min succeeded at 0.15).
+# PRISM-Gemma v7: fast, timeout-safe budget well inside the 12-hour global cap.
 evaluation:
-  timeout_seconds: 90
-  max_tool_calls: 38
-  max_time_minutes: 9
-  max_turns: 75
+  timeout_seconds: 60
+  max_tool_calls: 28
+  max_time_minutes: 6
+  max_turns: 55

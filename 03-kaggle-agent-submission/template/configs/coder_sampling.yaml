@@ -1,5 +1,6 @@
-# PRISM-Gemma v6: greedy decoding (temp=0.0) + fast proven thinking_budget=2048.
-temperature: 0.0
+# PRISM-Gemma v7: non-zero temperature (0.15) avoids greedy W4A16 repetition loops
+# while keeping edits sharp; fast thinking_budget with include_thoughts=true.
+temperature: 0.15
 top_p: 0.95
 max_output_tokens: 16384
 thinking_config:

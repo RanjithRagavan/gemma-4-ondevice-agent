@@ -1,4 +1,4 @@
-name: prism_gemma_coder_v6
+name: prism_gemma_coder_v7
 model: __MODEL_ALIAS__
 instruction: !include prompts/system.md
 tools:
